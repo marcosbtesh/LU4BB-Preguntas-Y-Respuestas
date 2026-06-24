@@ -1,0 +1,2 @@
+# PDF generation for the question banks (main.py)
+reportlab>=4.0

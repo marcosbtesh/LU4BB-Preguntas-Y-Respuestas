@@ -1,0 +1,1058 @@
+# BANCO DE TECNICA NOVICIO
+# (CC-BY) La presente transcripción del Banco de Preguntas de Técnica, junto con el formato para el simulador y las respuestas, fue realizada por Jose Luis LU1BA.
+# (CC-BY) Se permite su reutilización bajo los términos indicados en https://creativecommons.org/licenses/by/4.0/deed.es
+
+1. ¿Con qué elemento bloqueamos el paso de una corriente continua entre dos puntos de un circuito?
+a) Resistor.
+b) Inductor.
+*c) Capacitor.
+d) Termistor.
+> La reactancia capacitiva es Xc=1/(2*pi*f*C). A medida que la frecuencia tiende a cero (corriente contínua), la reactancia tiende a infinito (es decir, no deja pasar corriente).
+
+2. ¿Cuál es el cable coaxil menos recomendado para VHF y UHF por sus mayores pérdidas?
+*a) RG-58
+b) RG-8
+c) RG-213
+d) RG-11
+> Los cables RG-8, RG-213 y RG-11 (más allá de su impedancia característica, que no se relaciona con la pérdida) son de baja atenuación (cables gruesos). El RG-58 es un cable fino que tiene mucha pérdida (aprox. 18 dB cada 100m en 150 MHz).
+
+3. Una resistencia está identificada con los siguientes colores: ¿Qué valor tiene? Rojo-Naranja-Rojo
+a) 670 KΩ.
+b) 230 Ω.
+*c) 2,3 KΩ.
+d) 23 KΩ.
+> Rojo=2, Naranja=3, Rojo=dos ceros. 2300 ohms (2,3 kilo ohms).
+@ https://www.youtube.com/watch?v=l5yDpZpO9F4
+
+4. La banda de color dorado que se encuentra en un resistor, ¿qué tolerancia indica?
+*a) 5 %
+b) 10 %
+c) 20 %
+d) 30 %
+> Dorado significa 5%, plateado 10% y sin banda de color 20%
+@ https://www.youtube.com/watch?v=l5yDpZpO9F4
+
+5. ¿En qué unidad se mide la inductancia de una bobina?
+a) Faradio.
+b) Joulio.
+*c) Henrio.
+d) Coulombio.
+> La unidad de medida de la inductancia (L) es en Henrios.
+
+6. Enuncie la ley de Ohm:
+a) La intensidad de una corriente eléctrica es inversamente proporcional al cuadrado de la diferencia de potencial y directamente proporcional a su resistencia.
+*b) La intensidad de una corriente eléctrica es directamente proporcional a la diferencia de potencial entre los extremos del conductor e inversamente proporcional a su resistencia.
+c) La intensidad de una corriente eléctrica es directamente proporcional a su resistencia e inversamente proporcional a la diferencia de potencial entre los extremos del conductor.
+d) La intensidad de una corriente eléctrica es directamente proporcional a su resistencia y directamente proporcional a la diferencia de potencial entre los extremos del conductor.
+> La opción B en definitiva dice: I=V/R, que es la expresión de la Ley de Ohm en función al voltaje y la resistencia.
+
+7. ¿Cuál es la unidad de medida de la intensidad de corriente?
+a) Voltio
+*b) Amperio
+c) Vatio
+d) Henrio
+> La intensidad de corriente se mide en Amperes. Un amper es un caudal de un coulomb por cada segundo de tiempo.
+
+8. ¿Cuál es la unidad de medida de la tensión?
+*a) Voltio
+b) Amperio
+c) Vatio
+d) Henrio
+> El voltio (no confundir con vatio, que es unidad de potencia), es la unidad de la tensión eléctrica.
+
+9. Tenemos un circuito con 3 resistencias en serie de 10 Ω cada una, conectadas a una fuente de alimentación de corriente continua con 30 V de tensión. ¿Qué valor de intensidad de corriente eléctrica circula por el circuito?
+a) 10 Amperio.
+b) 100 Amperio.
+*c) 1 Amperio.
+d) 0,1 Amperio
+> Al estar las tres en serie, la resistencia total es 10+10+10=30 ohms. Finalmente 30V/30 ohm = 1 ampere.
+
+10. ¿Con qué instrumento se mide la tensión en un circuito eléctrico y como se conecta dicho instrumento?
+a) Amperímetro. Se conecta en serie.
+b) Voltímetro. Se conecta en serie.
+*c) Voltímetro. Se conecta en paralelo.
+d) Amperímetro. Se conecta en paralelo
+> La unidad de medida de la tensión eléctrica es el voltio. El voltímetro se conecta en paralelo a lo que quiero medir.
+
+11. ¿Con qué instrumento se mide la intensidad de corriente en un circuito eléctrico y como se conecta dicho instrumento?
+a) Voltímetro. Se conecta en serie.
+b) Amperímetro. Se conecta en paralelo.
+*c) Amperímetro. Se conecta en serie.
+d) Amperímetro. Se conecta en paralelo
+> La unidad de medida de la intensidad de corriente es el ampere. Se mide con un amperímetro y se conecta en serie (dado que hay que forzar que la corriente fluya a través del instrumento)
+
+12. ¿Cuál es la unidad de medida de la potencia eléctrica?
+a) Amperio.
+b) Voltio.
+*c) Vatio.
+d) Henrio.
+> La potencia se mide en watts, castellanizado VATIOS.
+
+13. ¿Qué potencia se producirá en una resistencia de 400 Ω, si la tensión aplicada es de 20V?
+a) 10 Vatio.
+b) 100 Vatio.
+*c) 1 Vatio.
+d) 20 Vatio.
+> Potencia se puede calcular como V^2/R. Por lo tanto 20*20/400=1 W.
+
+14. Se conectan en paralelo tres capacitores de 22, 33 y 5 microfaradios respectivamente . ¿Cuál es la capacidad total del circuito?
+a) 3 uF
+*b) 60 uF
+c) 45 uF
+d) 70 uF
+> Capacitores en paralelo se suman (al igual que ocurre con las resistencias en serie). Por lo tanto la capacitad total es 22+33+5=60 uF.
+
+15.¿Qué tipo de antena puede ser una buena elección como parte de un equipo portable parabandas de HF, para ser instalada en caso de emergencia?
+a) Quad de 3 elementos.
+b) Yagi de 3 elementos.
+*c) Dipolo de 1/2 longitud de onda
+d) Helicoidal
+> Siempre la antena de emergencia (la más práctica de armar solo con un par de cables) es el dipolo de media onda.
+
+16. ¿Cuál es el ángulo ideal entre ramas de una antena dipolo tipo “V” invertida?
+a) 135º
+b) 45º
+*c) 90º
+d) 180°
+> Por definición la antena en V invertida tiene idealmente sus ramas en ángulo recto (a 90 grados).
+
+17. En un receptor el demodulador:
+a) Produce una señal eléctrica oscilatoria de amplitud y frecuencia fija denominada portadora.
+*b) Extrae el mensaje a partir de la señal modulada.
+c) Modifica la amplitud o la frecuencia de la portadora pura, conforme a la señal del mensaje
+d) Amplifica la señal modulada.
+> El demodulador recupera el audio de la señal modulada, para poder reproducirlo en el parlante.
+
+18. ¿Qué elemento de los señalados, permite elevar por si solo, una tensión alterna?
+a) Resistencia
+*b) Transformador
+c) Diodo
+d) Impedancia
+> Un transformador permite elevar o reducir el voltaje.
+
+19. En un transmisor, el modulador:
+a) Amplifica la señal proveniente de la antena para que su nivel sea mucho mayor al del ruido interno de las etapas subsiguientes.
+b) Produce una señal eléctrica oscilatoria de amplitud y frecuencia fija denominada portadora.
+*c) Modifica la amplitud o frecuencia de la portadora pura, conforme a la señal del mensaje.
+d) Amplifica la señal modulada para enviarla a la antena.
+> El modulador varía la amplitud (en AM o BLU) o la frecuencia (en FM) de la portadora. De esa forma se consigue trasladar el espectro del mensaje (la señal de audio proveniente del micrófono) en torno a la frecuencia de la portadora.
+
+20. El valor máximo de una corriente alterna es de 200 mA. ¿Cuál es su valor eficaz?
+a) 130 mA.
+*b) 141,1 mA.
+c) 158 mA.
+d) 282,8 mA.
+> El valor eficaz o RMS, resulta de multiplicar el valor de pico (o máximo) por 0,707.
+
+21. Para proteger un equipo de 220 Voltios y 1 KW de consumo, ¿qué valor de fusible sería conveniente instalar en la línea de alimentación?
+a) 500 mA
+b) 1 A
+c) 3 A
+*d) 6 A
+> Calculemos la corriente con la que opera. Dado que P=V*I, I=P/V=1000/220=4,54A. Debemos escoger un valor superior (pero no tanto, no el doble por ejemplo). De las opciones la única posible es la de 6A.
+
+22. En un capacitor, ¿qué fenómeno se produce entre la tensión y la corriente?
+a) La tensión adelanta a la corriente.
+*b) La corriente adelanta a la tensión.
+c) La tensión y la corriente están en fase.
+d) La corriente está desfasada 360°
+> En un capacitor: CAT (corriente adelanta a tensión). Recordar el experimento de carga del capacitor, donde la corriente es máxima al comienzo, cuando el voltaje arranca en cero (o sea se adelanta 90 grados).
+
+23. ¿Cuándo existe resonancia en un circuito?
+a) Cuando la reactancia capacitiva es igual a la corriente eléctrica.
+b) Cuando la reactancia inductiva es igual a la tensión aplicada.
+*c) Cuando la reactancia capacitiva es igual a la reactancia inductiva.
+d) Cuando la reactancia inductiva es igual a la corriente eléctrica.
+> La resonancia (el experimento que hacemos al final del laboratorio de corriente alterna con la radio galena), ocurre cuando se iguan ambas reactancias, capacitiva e inductiva. A medida que me alejo de la frecuencia de resonancia la impedancia irá aumentando o disminuyendo (según sea un circuito LC serie o paralelo).
+
+24. ¿Cómo se denomina el material que separa las placas de un capacitor?
+a) Conductor
+*b) Dieléctrico
+c) Cátodo
+d) Ánodo
+> El dieléctrico es el material aislante que separa las placas.
+
+25. ¿Los diodos comunes permiten circulación de corriente en ambas direcciones?
+*a) no
+b) si
+c) sólo en fuentes de alimentación
+d) sólo los diodos zener
+> Los diodos comunes (como los que usamos en un puente rectificador) no, solo conducen en un sentido (al estar polarizados en directo). Aclaremos que los diodos zener (que se emplean polarizados en inversa) no son comunes sino de propósito especial.
+
+26. ¿De qué elemento se compone un puente rectificador?
+a) Capacitores.
+*b) Diodos.
+c) Fets.
+d) Bobinas.
+> Se compone de cuatro diodos.
+
+27. ¿Qué elementos indispensables componen un transformador?
+a) Dos capacitores.
+b) Un capacitor y una bobina.
+*c) Dos bobinas.
+d) Una bobina y un diodo
+> Un transformador se compone de dos bobinas y trabaja únicamente con corriente alterna. Permite aumentar o reducir el voltaje.
+
+28. ¿Qué elementos indispensables componen una fuente de alimentación típica de 12 Volts c.c. para una estación de radioaficionado?
+a) Transformador, Capacitor, regulador y fusible.
+b) Puente de diodos, Regulador, capacitor y fusible.
+*c) Transformador, puente de diodos, capacitor, regulador y fusible.
+d) Transformador, resistencias, capacitor y fusible.
+> Es la opción más completa. Su funcionamiento lo exploramos en el laboratorio de corriente alterna.
+
+29. ¿Qué tipo de corriente entrega una fuente de alimentación típica, usada en transceptores?
+a) Pulsante.
+*b) Continua.
+c) Alterna.
+d) Monofásica.
+> Los transceptores habitualmente trabajan con fuentes de corriente contínua de 12V a 13,8V (que son los voltajes habitualmente presentes en un auto o una batería de auto).
+
+30. ¿Cuál es una de las funciones mas importantes que realiza un transistor?
+*a) Amplificar señales débiles
+b) Rectificar la tensión de línea
+c) Regula la frecuencia del oscilador
+d) Atenuar señales débiles
+> La función principal es amplificar una señal (aumentar su potencia, sea en voltaje o en corriente). La otra función es actuar como llave (tal como se los emplea en circuitos lógicos como los empleados en computadoras).
+
+31. ¿Cómo se denominan los elementos que conforman un transistor?
+a) Ánodo, emisor y grilla.
+b) Placa, pantalla y base.
+*c) Colector, base y emisor.
+d) Colector, base y cátodo.
+> Un transistor BIPOLAR o BJT (por oposición a los denominados "transistores de efecto de campo"), tiene tres patas que se denominan colector, base y emisor.
+
+32. Tres capacitores de 6 nf son conectados en serie, ¿qué capacidad presenta el conjunto?
+a) 1,0 nF
+*b) 2,0 nF
+c) 6,0 nF
+d) 18 nF
+> Los capacitores en serie se calculan como las resistencias en paralelo. Y si son de igual valor, al igual que en las R en paralelo, el valor total será igual a dividir la capacidad por el número de capacitores.
+
+33. El primario de un transformador tiene 60 espiras el secundario 300 espiras, si aplicamos al primario 12 V c.a., ¿qué tensión tendremos en el secundario?
+a) 40 V
+b) 50 V
+*c) 60 V
+d) 70 V
+> La cuenta es Np/Ns = Vp/Vs. Por lo tanto Vs=Ns*Vp/Np=300*12/60=60V. Note que esta pregunta tiene mal indicada la respuesta en el banco de preguntas en PDF de la Enacom.
+#Respuesta corregida
+
+34. Se desea utilizar en la banda de 80 mts. una antena dipolo de ½ longitud de onda alimentada en su centro por un cable coaxil de 75 ohm en la que se midieron los siguientes valores de ROE: En 3500 Khz. ROE=1,1. En 3600 Khz.: ROE=2. En 3700 Khz.: ROE=3. En 3750 Khz.: ROE=4 ¿Qué debemos hacer con dicha antena?
+a) Alargarla
+*b) Acortarla
+c) Aumentar la impedancia del coaxil
+d) Inclinarla
+> Dado que resuena por debajo del centro de banda (3650 kHz), queremos que resuene más arriba en frecuencia, por lo tanto debemos acortarla.
+
+35. Las señales emitidas en la banda de 80 m:
+a) No llegan a refractarse y escapan de la atmósfera.
+*b) Se absorben en la capa ionosférica “D” durante el mediodía
+c) Sólo permiten comunicaciones seguras a más de 500 Km debido a la zona de silencio
+d) Sólo permiten comunicaciones seguras a más de 2000 Km debido a la zona de silencio
+> Durante el día con la actividad del sol aparece la capa D que es una capa de absorción, e impide la propagación en bandas bajas tales como 160 y 80m.
+
+36. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω, R3= 120 Ω y R4= 4700 Ω conectadas en paralelo a una fuente de alimentación de 12 V. ¿Cuál será la tensión aplicada sobre R4?
+*a) 12 V
+b) 0,00 25 V
+c) 47 V
+d) 6 V
+> Dado que están en paralelo, las cuatro resistencias están a la misma tensión, 12V.
+
+37. Para obtener una buena relación de ROE, ¿qué es conveniente?
+a) Alta potencia reflejada y baja potencia incidente
+*b) Baja potencia reflejada y alta potencia incidente
+c) Alta potencia reflejada y alta potencia incidente
+d) Baja potencia reflejada y baja potencia incidente
+> La buena ROE (una ROE baja o sea lo mas cercano a 1), se obtiene con alta potencia incidente y baja potencia reflejada.
+
+38. Describir en bloque un receptor superheterodino en clase de emisión A3E:
+a) Amplificador de RF, Mezclador, Oscilador de RF, Amplificador de FI, Amplificador de Audio y parlante.
+*b) Amplificador de RF, Mezclador, Oscilador de RF, Amplificador de FI, Detector, Amplificador de audio y parlante.
+c) Amplificador de RF, mezclador, Amplificador de FI, Detector, Amplificador de audio y parlante.
+d) Amplificador de RF, Detector de producto, Mezclador, Detector, Amplificador de audio y parlante.
+> A3E es el modo AM.
+
+39. Definición de selectividad:
+*a) El receptor tiene la capacidad de evitar las interferencias de estaciones potentes y cercanas a la frecuencia de trabajo
+b) El receptor tiene la capacidad de escuchar las señales muy débiles
+c) El receptor tiene la capacidad de escuchar las señales muy fuertes
+d) El receptor tiene la capacidad de bloquear las señales muy débiles
+> La selectividad (capacidad de filtrar lo que deseo escuchar respecto de otras señales cercanas en frecuencia) la logro con el receptor superheterodino.
+
+40. Definición de sensibilidad:
+a) El receptor tiene la capacidad de evitar las interferencias de estaciones potentes y cercanas a la frecuencia de trabajo
+*b) El receptor tiene la capacidad de escuchar las señales muy débiles
+c) El receptor tiene la capacidad de escuchar las señales muy fuertes
+d) El receptor tiene la capacidad de bloquear las señales muy débiles
+> La sensibilidad la logramos con los amplificadores (tanto el de RF a la entrada como los de FI).
+
+41. Describir en bloque un receptor de F3E:
+a) Amplificador de RF, mezclador, filtro pasa bajos amplificador de FI. limitador, discriminador de frecuencia, amplificador de audio y parlante.
+b) Amplificador de RF, Mezclador, Oscilador de RF, Amplificador de FI, Detector, Amplificador de audio y parlante.
+c) Amplificador de RF, Detector de producto, Mezclador, Detector, Amplificador de audio y parlante.
+*d) Amplificador de RF, Mezclador, Oscilador de RF, Filtro, Amplificador de FI, Limitador, Discriminador de frecuencia, amplificador de audio y parlante.
+> Un receptor de FM tiene como demodulador dos bloques (limitador y discriminador), la primer opción la descartamos ya que "filtro pasa bajos" antes de la FI no tiene sentido.
+
+42. ¿Para qué se emplea el amplificador de FI?
+a) Para aumentar la ganancia de la primera etapa amplificadora de RF
+b) Para usarlo como discriminador de frecuencia.
+*c) Para obtener ganancia y selectividad.
+d) Para aumentar la ganancia de la ultima etapa amplificadora de AF
+> El amplificador de FI (que a su vez contiene el filtro de FI, normalmente cerámico o a cristal) nos brinda ganancia (por la amplificación) y selectividad (por el filtro)
+
+43. ¿Qué función cumple el mezclador en un receptor superheterodino?
+a) Mezclar la frecuencia de la FI con la de la señal recibida.
+*b) Conversión de la señal captada en otra señal de las mismas características pero de frecuencia distinta para que pueda ser filtrada y amplificada con mayor facilidad.
+c) Conversión de la señal captada en otra señal de características totalmente distintas a las dadas.
+d) Ninguna es correcta.
+> El mezclador corre todo el espectro de la señal de entrada, de forma que (si elegimos la frecuencia correcta en el oscilador local) la señal que queremos recibir sea la que está preparada para dejar pasar el filtro de FI.
+
+44. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω, R3= 120 Ω y R4= 4700 Ω conectadas en paralelo a una fuente de alimentación de 12 V. ¿Cuál será la potencia disipada por la resistencia R1?
+*a) 2,88 Vatios
+b) 1,44 Vatios
+c) 0,72 Vatios
+d) 0,36 Vatios
+> La fórmula de la potencia es V*I, I^2*R o V^2/R. Empleando esta última sería 12*12/50=2,88W.
+
+45. Defina en bloques, un transmisor de Banda Lateral Unica (J3E):
+a) Oscilador de RF, Amplificador de micrófono, filtro, mezclador, amplificador lineal.
+*b) Oscilador de RF, Modulador balanceado, Amplificador de micrófono, filtro, mezclador, amplificador lineal.
+c) Amplificador de RF, Mezclador, Oscilador de RF, Filtro, Amplificador de FI, Limitador, Discriminador de frecuencia, amplificador de audio y parlante.
+d) Amplificador de RF, Mezclador, Oscilador de RF, Amplificador de FI, Detector, Amplificador de audio y parlante.
+> Las dos ultimas opciones son de un receptor, no de un transmisor. La primera opción tiene un simple mezclador, y en el modo BLU se emplea un modulador balanceado, por lo tanto la b) es la correcta.
+
+46. El ancho de banda ocupado por una emisión J3E aproximadamente es:
+*a) Aprox. 3 Khz.
+b) Aprox. 6 Khz.
+c) Aprox. 16 Khz.
+d) Aprox. 1,5 Khz
+> Es igual al mensaje, 3 kHz.
+
+47. El ancho de banda de una emisión de F3E banda angosta, habitual en la banda de 2 mts. es:
+a) Aprox. 6 Khz.
+*b) Aprox. 16 Khz.
+c) Aprox. 25 Khz.
+d) Aprox. 3 Khz.
+> Habitualmente es de 16 kHz (también se lo puede encontrar referenciado como de 12 kHz).
+
+48. En clase de emisión F3E:
+a) La portadora varía su amplitud con la señal de micrófono.
+*b) La señal de micrófono hace variar la frecuencia de la portadora.
+c) La portadora no varía de frecuencia, varían los armónicos.
+d) Se transmite la portadora modulada en frecuencia con tres tonos.
+> F3E es la clase de emisión del modo FM, la amplitud de la señal de micrófono hará variar la frecuencia de la portadora.
+
+49. Disponemos de un transformador cuyo primario es alimentado con 220 V c.a. y tiene 1100 Espiras. El secundario nos deberá suministrar 15 V c.a., cuantas espiras deberá tener?
+a) 50 espiras.
+b) 60 espiras.
+*c) 75 espiras.
+d) 85 espiras.
+> La cuenta es Vp/Vs = Np/Ns. Por lo tanto, 220V/15V = 1100/Ns. O sea Ns=15*1100/220=75 espiras.
+
+50. En clase de emisión A1A:
+a) La portadora se modula con el micrófono.
+*b) Se transmite portadora al ritmo que marca el manipulador.
+c) El manipulador corta la alimentación del amplificador lineal.
+d) Se transmiten tres tonos para modular en amplitud la portadora.
+> A1A es la clase de emisión correspondiente a la telegrafía.
+
+51. En clase de emisión J3E:
+a) La portadora es modulada por el audio proveniente del amplificador de RF.
+b) La portadora es modulada por el audio proveniente del OFV.
+*c) La portadora es modulada por el audio proveniente del amplificador de micrófono.
+d) La señal de micrófono hace variar la frecuencia de la portadora.
+> J3E es la clase de emisión correspondiente al modo de Banda Lateral Unica. La diferencia con AM (clase A3E) es que en vez de un simple mezclador se utiliza un modulador balanceado, y luego un filtro que recorta una de las bandas laterales.
+
+52. En clase de emisión A3E:
+a)La portadora es modulada en fase.
+*b) La portadora es modulada en amplitud.
+c)La portadora es modulada por los armónicos.
+d) La señal de micrófono hace variar la frecuencia de la portadora.
+> A3E es la clase de emisión del modo AM (amplitud modulada).
+
+53. ¿Qué instrumento se utiliza para ver la forma de onda en un circuito eléctrico?
+a) Amperímetro.
+b) Formametro.
+*c) Osciloscopio.
+d) Ondámetro.
+> Un osciloscopio (como el que usamos en el laboratorio de corriente alterna) permite ver la forma de onda, o sea la variación de voltaje a lo largo del tiempo.
+
+54. ¿Qué instrumento se utiliza para medir la potencia de un transmisor?
+a) Amperímetro
+b) Potenciómetro
+*c) Vatímetro
+d) Medidor de ROE
+> Vatímetro ya que mide vatios (castellanización del término ingles watts).
+
+55. Para fonía el ancho del mensaje transmitido es:
+a) 50 Hz.
+b) 200 Hz.
+*c) 3.000 Hz.
+d) 20 kHz.
+> Normalmente consideramos que en las comunicaciones de fonía se transmiten los primeros 3 kHz de la señal de micrófono.
+
+56. ¿Qué ventaja tiene una señal de BLU (SSB) con respecto a una señal AM?
+a) No se pierde inteligibilidad para pequeños corrimientos en la sintonía.
+b) La cantidad de sonido es superior.
+c) La portadora ayuda a tener un mayor alcance
+*d) El ancho de banda es la mitad y por lo tanto se hace un mejor aprovechamiento del espectro radioeléctrico.
+> La primera ventaja y la mas importante es que se usa la mitad del espectro, la segunda ventaja es que se aprovecha mejor la energía ya que no se desperdicia ésta en la otra banda lateral ni en la portadora vestigial de AM.
+
+57. Con qué instrumento se mide la frecuencia?
+a) Amperímetro.
+b) Vatímetro
+*c) Frecuencímetro.
+d) Potenciómetro
+> Aquí no hay trampa, es frecuencímetro la respuesta.
+
+58. El ancho de banda de una señal de BLU (SSB) es:
+a) La mitad de la correspondiente al mensaje.
+b) El doble de la correspondiente al mensaje.
+*c) Igual de la correspondiente del mensaje.
+d) Igual al valor de la portadora.
+> Es igual al mensaje. En cambio en AM es el doble ya que en el proceso de batido de señal se duplica el espectro utilizado.
+
+59. Cuándo se aplica una tensión de 150 V a un circuito, la corriente medida es de 2,5 A ¿Cuál es la resistencia del circuito?
+a) 50 Ω
+b) 90 Ω.
+c) 375 Ω
+*d) ninguna es correcta.
+> R=V/I. Por lo tanto será 150/2,5=60 ohms, que no es ninguna de las tres primeras opciones.
+
+60. ¿Qué intensidad de corriente circula por una resistencia de 5000 Ω si se le aplica 250 V?
+a) 0,90 A
+b) 10 A
+*c) 0,05 A
+d) 0,5 A
+> I=V/R o sea I=250/5000=0,05A=50mA
+
+61. Si se conectan en paralelo una resistencia de 500 Ω con otra de 1200 Ω. Cuál es la resistencia total del circuito?
+*a) 353 Ω
+b) 500 Ω
+c) 700 Ω
+d) 1700 Ω
+> Recordemos que cuando hay resistencias en paralelo, la resistencia total será menor que cualquiera de las R, por lo tanto la única respuesta posible es 353 ohms.
+
+62. La corriente que circula por una resistencia de 20 kΩ es de 150 mA. ¿Cuál es la caída de tensión que se provoca en ella?
+a) 2500 V
+*b) 3000 V
+c) 000 V
+d) 13333 V
+> V=I*R, por lo tanto 20000*0,15 = 3000V.
+
+63. ¿Qué elemento se utiliza para adaptar una antena dipolo con una línea de alimentación desbalanceada?
+a) Transistor.
+b) Diodo.
+*c) Balún.
+d) Transmatch.
+> Un BALUN, dado que un dipolo está pensado para alimentarse con una línea balanceada.
+
+64. Un dipolo de media onda, ¿cómo irradia?
+a) En forma unidireccional.
+b) En forma omnidireccional.
+*c) En forma bidireccional.
+d) En forma isotrópica.
+> La pregunta está mal formulada. Un dipolo dispuesto en forma horizontal o V invertida (tal como lo usamos en HF) irradia bidireccionalmente.
+
+65. ¿Cuántos elementos se necesitan (como mínimo) para construir una antena del tipo Yagi?
+a) 1
+*b) 2
+c) 3
+d) 4
+> La cantidad mínima son dos, o sea a un dipolo (elemento excitado) le agregamos un reflector y ya tenemos una Yagi de dos elementos.
+
+66. ¿Qué función cumple un oscilador?
+a) Elimina alguna parte del contenido espectral de una señal, obteniéndose una nueva señal que es una aproximación de la original.
+b) Decrementa la amplitud de una señal manteniendo su forma de onda.
+c) Convierte una señal electromagnética en eléctrica.
+*d) Genera internamente señales eléctricas y tiene una salida pero ninguna entrada.
+> Esta es la definición de manual, dado que a diferencia de otros bloques en un diagrama, no transforma una señal que lo atraviesa, sino que la genera.
+
+67. ¿Cuál es la longitud de onda correspondiente a una frecuencia de 3657 kHz?
+a) 154,46 m
+b) 94,57 m
+*c) 82,03 m
+d) 75,01 m
+> Surge de dividir 300 por la frecuencia en MHz.
+
+68. ¿Cuál es la longitud de una antena dipolo de 1/2 onda para operar en 28950 kHz?
+a) 5,34 m
+b) 6,23 m
+*c) 4,9 m
+d) 9,84 m
+> Surge de la fórmula 142,5/MHz.
+
+69. ¿Cuál es la longitud de una de las ramas del dipolo de 1/2 onda para la frecuencia de 7043 kHz?
+*a) 10,11 m
+b) 9,23 m
+c) 12,56 m
+d) 20,22 m
+> Las dos ramas surgen de la fórmula 142,5/MHz, que en este caso es 142,5/7,043=20,22m. Dado que nos piden UNA SOLA DE SUS RAMAS debemos tomar la mitad, 10,11m.
+
+70. Un filtro :
+a) Genera internamente señales eléctricas, tiene una salida pero ninguna entrada.
+b) Decrementa la amplitud de una señal manteniendo su forma de onda.
+*c) Elimina alguna parte del contenido espectral de una señal, obteniéndose una nueva señal que es una aproximación de la original.
+d) Convierte una señal electromagnética en eléctrica.
+> Normalmente se dice que un filtro elimina, pero tal como vemos en el laboratorio de corriente alterna, sería más preciso decir que un filtro ecualiza la señal, atenuando de diferente forma las diferentes componentes de frecuencia de la señal.
+
+71. Una antena vertical de 1/4 de onda para la frecuencia de 146 MHz. deberá tener una longitud aproximada de:
+*a) 48,8 cm
+b) 24,4 cm
+c) 97,7 cm
+d) 2 m
+> Surge de la fórmula 72/MHz (que es aproximadamente la mitad de los 142,5 que usamos para calcular la antena de media onda).
+
+72. ¿Cómo irradia una antena vertical?
+a) Unidireccionalmente.
+*b) Omnidireccionalmente.
+c) Bidireccionalmente.
+d) Isotrópicamente.
+> Una antena compuesta únicamente por un irradiante vertical irradiará igual en todas las direcciones cardinales, a esto lo llamamos omnidireccionalmente.
+
+73. ¿Cómo irradia una antena común, tipo Yagui de 3 elementos?
+a) Omnidireccionalmente.
+*b) Direccionalmente.
+c) Isotrópicamente.
+d) Con polarización circular.
+> La Yagi irradiará más en la dirección del director, o sea direccionalmente.
+
+74. Una antena direccional de 3 elementos tipo Yagui, bien construida y optimizada para la banda de VHF. ¿Qué ganancia tiene (respecto antena isotrópica)?
+a) Aproximadamente de 3 a 5 dB.
+*b) Aproximadamente de 6 a 8 dB.
+c) Aproximadamente de 8 a 10 dB.
+d) Aproximadamente de 9 a 11 dB.
+> La regla general es que cada elemento en una Yagi suma unos 2 dB. Así que a un dipolo (elemento excitado) que tiene 2,15 dBi, le sumamos 4 dB, obtenemos 6,15 dBi.
+
+75. Un amplificador:
+*a) Incrementa la amplitud de una señal manteniendo su forma de onda.
+b) Elimina alguna parte del contenido espectral de una señal, obteniéndose una nueva señal que es una aproximación de la original.
+c) Genera internamente señales eléctricas y tiene una salida pero ninguna entrada.
+d) Convierte una señal eléctrica en electromagnética.
+> Un amplificador idealmente incrementa la potencia de la señal (aumenta el voltaje o la corriente) pero preserva la forma de onda (este atributo se denomina linealidad).
+
+76. El cable coaxil RG-58U tiene una impedancia característica de:
+*a) 50 Ω
+b) 75 Ω
+c) 300 Ω
+d) 600 Ω
+> Es el cable típico que se emplea de 50 ohms (no recomendado por su gran atenuación, sobre todo en altas frecuencias).
+
+77. Se desea enviar como mensaje un tono de 3 kHz, en una señal de BLU banda inferior (BLI) cuya frecuencia es 3.500 kHz, la frecuencia de la señal modulada estará dada por:
+a) Una componente a 3.497 Khz, una componente a 3.500 Khz y una componente a 3.503 Khz.
+b) Una componente a 3.497 Khz y una componente a 3.500 Khz.
+*c) Una componente a 3.497 Khz.
+d) Una componente a 3.500 Khz.
+> Dado que es BLU, no hay portadora, por lo tanto solo estará la señal modulada. Como es banda inferior, la señal estará en la resta entre portadora y mensaje. 3500 - 3 = 3497 kHz.
+
+78. El cable coaxil RG-8U y el RG-213U tienen una impedancia característica de:
+*a) Aproximadamente 50 Ω
+b) Aproximadamente 75 Ω
+c) Aproximadamente 300 Ω
+d) Aproximadamente 600 Ω
+> Ambos son los cables coaxiles típicos que usamos los radioaficionados, con impedancia característica de 50 ohms.
+
+79. Un transmisor en 146 Mhz. alimenta en un extremo una línea coaxil RG-58-U de 100 mts. y en el otro extremo se conecta una antena. Colocándose vatímetros en ambas puntas, ¿qué se verifica?
+a) La potencia que llega a la antena es igual a la que sale del transmisor.
+*b) La potencia que llega a la antena es menor que la que sale del transmisor.
+c) La potencia que llega a la antena es mayor que la que sale del transmisor.
+d) La potencia que llega a la antena es inversamente proporcional a la que sale del transmisor.
+> Siempre la línea de transmisión perderá energía en su camino, por lo tanto mediremos menos potencia en la antena que a la salida del transmisor.
+
+80. Cuando se recepcionan dos señales de BLU (SSB) que están en una misma frecuencia:
+a) Se cancelan entre sí y se escucha solamente ruido.
+b) Se interferirán y se escuchara un sonido inteligible.
+*c) Se escucharan las dos, de acuerdo a la intensidad que se reciben.
+d) La que llegue con mayor intensidad tapara a la otra.
+> Si las dos están en la misma banda lateral (inferior o superior) se mezclan los espectros de ambas y se escuchan ambas emisiones a la vez. Lo mismo ocurre en AM.
+
+81. ¿Qué permite realizar el sintonizador de antena (transmatch)?
+a) Amplificar la potencia.
+*b) Adaptar impedancias entre transmisor y línea de alimentación.
+c) Adaptar impedancias entre línea de alimentación y antena.
+d) Enfasar dos antenas direccionales.
+> Permite disminuir la ROE que presenta el equipo de radio en su conector de salida, adaptando la impedancia (la ROE es también una medida de la desadaptación de impedancias).
+
+82. ¿A qué se le llama I.T.V .?
+a) Interferencia de chispas de automotor.
+b) interferencia a teléfonos.
+*c) Interferencia a televisores.
+d) Interferencia total en VHF.
+> Es interferencia a televisores, y era un problema más habitual (hoy ya no), en la época que las redes de televisión por cable distribuían sus señales en forma analógica.
+
+83. ¿Qué antena tiene mas ganancia en estaciones VHF móviles?
+a) 1/4 de onda.
+*b) 5/8 de onda.
+c) Cola de chancho (0 dB).
+d) 1,5 dBi.
+> La antena de 5/8 tiene más ganancia que una de 1/4 de onda (unos 3 dB más aproximadamente), y es la de más ganancia de las 4 opciones.
+
+84. ¿Cuál es habitualmente, la impedancia de salida de los transceptores que se comercializan para uso de radioaficionados?
+a) 75 Ω
+b) 300 Ω
+*c) 50 Ω
+d) 35 Ω
+> La impedancia con la que operan los equipos de comunicaciones es de 50 ohms.
+
+85. Si por error se selecciona la BLI (SLB) en BLU (SSB) para recibir una señal de banda superior:
+a) Se escuchará una señal con tonalidad más aguda.
+*b) Se escuchara una señal ininteligible.
+c) Se podrá escuchar la señal sin dificultad en caso de estar el receptor en la frecuencia correcta, caso contrario se escuchará la voz distorsionada.
+d) Se escuchará una señal con tonalidad más grave.
+> Como mínimo va a ser ininteligible, dado que el espectro estará invertido.
+
+86. ¿Cuál es la impedancia en el centro de una antena dipolo de 1/2 longitud de onda, tipo “V” invertida con sus ramas a 90º?
+a) 75 Ω
+*b) 52 Ω
+c) 35 Ω
+d) 125 Ω
+> La impedancia en el punto de alimentación del dipolo de 1/2 onda en V invertida es de aproximadamente 52 ohms. A veces se lo cita como "50 ohms", dado que es una impedancia prácticamente idéntica a la de los cables coaxiles que empleamos los radioaficionados y que tenemos a la salida de un transceptor.
+
+87. La frecuencia de trabajo de un transmisor es de 21.000 Khz. ¿Cuál es su frecuencia en MHz?
+a) 0,21 MHz.
+*b) 21 MHz.
+c) 210 MHz
+d) 2,1 MHz
+> Para pasar de kHz a MHz, debemos dividir por 1000.
+
+88. Un resistor variable es llamado:
+*a) Potenciómetro
+b) Capacitor.
+c) Termistor.
+d) Variac
+> El nombre de un resistor variable es "potenciómetro". A veces también lo encontraremos con el nombre "reóstato".
+
+89. En una antena direccional tipo Yagi de tres elementos, ¿cómo se denominan sus elementos?
+a) Director, Balún, Excitado.
+*b) Director, Excitado, Reflector.
+c) Director, Excitado, Pasivo.
+d) Director, Activo, Pasivo.
+> Se denominan Director, Excitado y Reflector. Se explica al final de la clase de antenas.
+
+90. ¿Cuál es la fórmula aproximada de cálculo de una antena vertical de 1/4 de longitud de onda?
+a) 142,5/Frecuencia (MHz)
+*b) 72/Frecuencia (MHz)
+c) 142,5/Velocidad de la luz.
+d) Frecuencia (MHz) / 72
+> La fórmula aproximada es 72/MHz. No confundirse con la fórmula del dipolo de media onda (142,5 / MHz).
+
+91. La propagación de las ondas de radio por reflexión ionosférica en bandas de HF está influida principalmente por:
+*a) El ciclo de manchas solares.
+b) La meteorología en el trayecto de la comunicación.
+c) Ninguna de las opciones a) ó b).
+d) La posición planetaria.
+> La radiación recibida del sol es lo que condiciona la ionización de la ionósfera, y esta radiación depende en primer lugar del ciclo de manchas solares (también depende si es día o noche, verano o invierno, etc.)
+
+92. ¿A qué se denomina polarización de una onda?
+a) Al componente de iones positivos y negativos de la misma
+b) A que la misma llega a los polos
+*c) A la posición relativa (vertical u horizontal) de su campo electromagnético
+d) A la polaridad (positiva ó negativa) de la señal aplicada
+> En particular a la posición relativa de su campo eléctrico, que a su vez coincide con la posición del irradiante.
+
+93. La densidad, composición y altura de las capas ionosféricas:
+a) Cambia con la luna y el estado meteorológico.
+*b) Cambia con el ciclo solar, la época del año, la hora y la latitud del lugar.
+c) Es permanente y no cambia.
+d) Cambia en relación a la posición planetaria
+> El ciclo solar de 11 años, el momento del año, hora y latitud determinan el nivel de radiación solar, y éste a su vez el nivel de ionización de la atmósfera.
+
+94. La banda de 80 mts ofrece razonables posibilidades de comunicarse con la Antártida:
+*a) En invierno y a la media noche.
+b) En cualquier época del año al mediodía.
+c) Las respuestas a) y b) son correctas.
+d) La banda de 80 mts. no ofrece ninguna posibilidad de comunicarse con la Antártida.
+> Durante el día con la actividad del sol, aparece la banda "D" que es de absorción, y ésta provoca que haya mala propagación en las bandas bajas (tales como 160, 80 y 60 metros). Por lo tanto las bandas bajas son de "propagación nocturna" y ésta es mejor en los períodos de menor actividad solar (sobre todo dentro del mismo hemisferio).
+
+95. ¿Qué ventajas ofrece el oscilador a cristal de cuarzo sobre otro con inductancia y condensador?
+a) Que es un circuito más sencillo
+b) Que el oscilador de cristal está libre de armónicos y el otro no
+*c) Que su estabilidad de frecuencia es mucho mayor
+d) Que es mas económico.
+> Los osciladores a cristal tienen como principal virtud su estabilidad en frecuencia. Los osciladores "LC" (con inductancia y capacitor, como por ejemplo un circuito tipo Colpitts) son inestables dado que varian por diversos factores entre ellos la temperatura.
+
+96. ¿Cómo se propagan usualmente las señales de VHF?
+a) Se curvan en la ionosfera.
+b) Se mueven en círculos.
+*c) Viajan en línea recta.
+d) Viajan en ángulos rectos
+> Las ondas electromagnéticas viajan en línea recta. En particular en VHF ya no se produce el fenómeno de propagación por refracción ionosférica propio de las bandas de HF (donde la onda, según las condiciones de propagación, podría curvarse nuevamente en dirección a la tierra).
+
+97. ¿Cómo es la frecuencia de una armónica respecto a la frecuencia fundamental?
+a) Es apenas algo más alta.
+b) Es apenas algo más baja.
+*c) Es exactamente un múltiplo.
+d) Ninguna de las opciones indicadas.
+> Los armónicos son múltiplos enteros de la frecuencia fundamental. Toda señal periódica puede descomponerse en una suma de señales senoidales (senos y cosenos), cuya frecuencia son múltiplos enteros de la frecuencia de la señal periódica original (Serie de Fourier).
+
+98. Si los extremos de un dipolo de media onda horizontal señalan al Este y al Oeste, ¿en qué dirección irradia la antena?
+*a) Fundamentalmente de Norte a Sur.
+b) Fundamentalmente de Este a Oeste.
+c) Fundamentalmente de arriba hacia abajo.
+d) En todas direcciones por ser omnidireccional
+> Un dipolo horizontal irradia bidireccionalmente. La dirección de máxima radiación (o sea sus lóbulos de radiación principales) es perpendicular a la dirección en que se encuentra orientado.
+
+99. ¿Qué elemento se utiliza para irradiar energía?
+a) Líneas de transmisión.
+*b) Antena.
+c) Transmisores.
+d) Amplificadores de RF.
+> La antena es el elemento trasductor, que convierte la energía eléctrica que le llega en el punto de alimentación, en ondas electromagnéticas.
+
+100. Un transceptor es un equipo:
+a) Transmisor especifico.
+*b) Que reúne las funciones de transmisor y receptor.
+c) Receptor especifico.
+d) Receptor bibanda.
+> Es la contracción de "TRANSmisor y reCEPTOR". Efectivamente, en las primeras décadas de la radio, se usaba un aparato separado para cada función.
+
+101. El PTT de un equipo es:
+a) La etapa de transmisión.
+b) El interruptor que se debe presionar para recibir.
+*c) El interruptor que se debe presionar para transmitir.
+d) La fuente de alimentación (Power To Transmiter)
+> Es la abreviatura de "Push To Talk" (presione para transmitir).
+
+102. La antena puede ser desconectada del transmisor y operar en vacío:
+a) Cuando se quiere hacer comunicados de corta distancia.
+b) Cuando el transmisor esta en clase C.
+*c) Nunca.
+d) Cuando se opera en VHF ó UHF.
+> Nunca se debe operar sin antena ya que existiría ROE infinita y puede quemarse la etapa de salida del equipo. Algunos equipos modernos traen una protección para evitar que uno transmita con la antena desconectada accidentalmente.
+
+103. En un receptor, ¿qué etapa está inmediatamente después de la antena?
+a) Mezclador.
+b) Amplificador de FI.
+*c) Amplificador de RF.
+d) Amplificador de AF
+> El amplificador de RF es la primera etapa luego de la antena y antes del mezclado y etapas de FI.
+
+104. En un transformador reductor, el número de vueltas del primario es:
+a) Menor que el secundario
+*b) Mayor que el secundario
+c) Igual que las del secundario.
+d) La mitad que las del secundario.
+> En un transformador reductor el voltaje del primario es mayor que el secundario, por lo tanto el número de espiras del primario es mayor que el secundario.
+
+105. Una señal de BLS (USB) ubicada en los 3.750 Khz. , ocupa el sector de frecuencias comprendido entre:
+a) 3.747 y 3.750 Khz.
+*b) 3.750 y 3.753 Khz.
+c) 3.747 y 3.753 Khz.
+d) 3.748 y 3.752 Khz.
+> Dado que se considera que el mensaje (rango de audio-frecuencias transmitidas) es de 3 kHz, la banda lateral superior estará entre la frecuencia sintonizada y 3 kHz por encima.
+
+106. ¿Qué ventaja tiene una señal de BLS (USB) con respecto a una señal BLI (LSB)?
+a) No pierde inteligibilidad para pequeños corrimientos en la sintonía.
+b) Tiene mucha mayor inmunidad al ruido.
+*c) No tiene ninguna ventaja ni desventaja, solo presentan diferencias técnicas en el transmisor y el receptor.
+d) Es más fácil obtener el mensaje a partir de la señal modulada.
+> Es indiferente desde el punto de vista técnico. La costumbre es emplear el modo USB, excepto en las bandas de 160 80 y 40 metros, donde usaremos LSB.
+
+107. ¿Qué significa la sigla ALC?
+*a) Control automático de nivel.
+b) Control anual de nivel.
+c) Control manual de audio.
+d) Amplificador lineal controlado.
+> Del inglés "Automatic Level Control". Controla la potencia de salida del equipo, por ejemplo reduciendola en caso de excesiva ganancia del micrófono, ROE alta, o si se lo indica un amplificador externo a través del cable de control.
+
+108. ¿Qué relación existe entre la frecuencia y su correspondiente longitud de onda?
+a) Son directamente proporcionales, al aumentar una la otra también aumenta.
+*b) Son inversamente proporcionales, al aumentar una la otra disminuye.
+c) La frecuencia es directamente proporcional al cuadrado de la longitud de onda.
+d) La frecuencia es directamente proporcional a la mitad de la longitud de onda.
+> La fórmula para la Longitud de Onda es LO=Velocidad de la luz / Frecuencia. Longitud de Onda y Frecuencia son inversamente proporcionales.
+
+109. ¿Qué polarización se utiliza habitualmente para la comunicación por repetidoras en la banda de 2 m?
+a) Circular.
+*b) Vertical.
+c) Horizontal.
+d) Oblicua a 45°
+> Usamos polaridad vertical ya que es deseable poder usar antenas omnidireccionales.
+
+110. ¿Qué polarización de antena se utiliza habitualmente para la comunicación de dos estaciones en la banda de VHF y UHF para el modo Banda Lateral Unica?
+a) Circular.
+b) Vertical.
+*c) Horizontal.
+d) Oblicua a 45°
+> Se utiliza horizontal dado que con polarización horizontal se capta un poquito menos de ruido que en vertical, y el motivo para usar BLU en esas bandas es para lograr comunicados en DX con antenas direccionales. En cambio, si deseamos comunicarnos con estaciones cercanas, podemos operar con antenas omnidireccionales en FM (lo que implica polaridad vertical), pero esto no es un problema ya que el modo FM elimina el ruido.
+
+111. ¿Qué significa la sigla R.O.E.?
+a) Relación de polarización Oblicua Espacial.
+b) Red Observadores Espaciales.
+c) Relación de Ondas Especiales.
+*d) Relación de Ondas Estacionarias.
+> La Relación de Ondas Estacionarias es un número mayor que uno que indica la fracción de energía que vuelve de la antena (habitualmente causado por una desadaptación de impedancia).
+
+112. ¿Con qué instrumento medimos la R.O.E.?
+a) Frecuencímetro.
+b) Amperímetro.
+*c) Medidor de ondas estacionarias.
+d) Osciloscopio
+> La ROE (Relación de Ondas Estacionarias) se mide justamente con un "medidor de ondas estacionarias", comunmente llamado roímetro.
+
+113. Si se duplica la frecuencia de la corriente que atraviesa una inductancia , ¿qué sucede con la reactancia?
+*a) Se duplica.
+b) Se reduce a la mitad.
+c) Se cuadriplica.
+d) Queda igual.
+> La fórmula es XL=2*pi*f*L. Si se duplica "f" se duplica el resultado.
+
+114. Desde la antena, en un receptor, ¿cuál es la etapa que antecede al amplificador de F.I.?
+a) Amplificador de R.F.
+*b) Mezclador.
+c) Detector.
+d) Amplificador de AF.
+> De las cuatro opciones la más correcta es la b) que corresponde a un proceso de "frecuencia intermedia" en un receptor heterodino.
+
+115. Desde la antena, en un receptor, ¿cuál es la etapa que está inmediatamente después del detector?
+a) Amplificador de R.F.
+b) Amplificador de F.I.
+*c) Amplificador de audio.
+d) Mezclador
+> Luego del detector (que es el circuito demodulador para AM), tenemos audiofrecuencia, por lo tanto viene el amplificador de audio.
+
+116. Desde la antena, en un receptor, ¿cuál es la etapa que está inmediatamente antes de la etapa detectora?
+a) Amplificador de R.F.
+*b) Amplificador de F.I.
+c) Amplificador de AF.
+d) Ninguna de las nombradas.
+> El detector es un circuito demodulador de AM. Así que antes de la demodulación viene la parte de frecuencia intermedia (mezclador, filtro y amplificador de FI).
+
+117. ¿Cuál es la velocidad de las ondas electromagnéticas en el espacio libre?
+a) 3.000.000 Km./seg.
+*b) 300.000 Km./seg.
+c) 300/Frecuencia (Mhz.).
+d) 142,5/Frecuencia (MHz).
+> Si bien la velocidad exacta, por definición es de 299.792.458 metros/seg, suele abreviarse a 300000 km/s.
+
+118. Los coaxiles son líneas de transmisión:
+a) Balanceadas.
+*b) Desbalanceadas.
+c) De muy alta impedancia
+d) Para conectar en el punto de máxima tensión de la antena.
+> Son líneas desbalanceadas, la señal solo viaja por el conductor central, la malla va puesta a tierra.
+
+119. Las líneas abiertas son líneas de transmisión:
+*a) Balanceadas.
+b) Desbalanceadas.
+c) De muy baja impedancia.
+d) Para conectar en el punto de máxima corriente de la antena.
+> Es el nombre que reciben las líneas balanceadas.
+
+120. ¿Cómo están formadas las ondas de radio?
+a) Por campos eléctricos.
+b) Por campos magnéticos.
+*c) Por campos eléctricos y magnéticos.
+d) Por campos electroestáticos.
+> Las ondas de radio se conforman de campos eléctricos y magnéticos, perpendiculares entre sí, que se autopropagan a lo largo del espacio.
+
+121. Si la señal de una estación en VHF llega muy débil, al límite del umbral del Squelch, ¿qué señal le daría?
+a) Busy
+*b) S-1
+c) S-9
+d) S-5
+> Dado que los niveles S van de 1 a 9, la menor lectura según esta escala sería S-1.
+
+122. Los “Handies” bibanda utilizados por los radioaficionados, ¿en qué clase de emisión emiten?
+*a) F3E
+b) A3E
+c) J3E
+d) J2D
+> Los equipos que normalmente utilizamos en VHF y UHF, tanto handies como bases móviles, operan en FM. Es un modo ideal para el uso urbano para el que están diseñados estos equipos, ya que su electrónica es sencilla y la claridad del audio es excelente.
+
+123. Si una estación en la banda de 80 metros llega con muy buena señal, ¿qué señal le daría?
+a) S-3 + 9 dB
+*b) S-9 + 20 dB
+c) S-20 + 9 dB
+d) S-3
+> S-3 indica una lectura de baja señal, en la escala de 1 al 9. S-20 es inválido ya que los niveles "S" van del 1 al 9. Por descarte es la opción b)
+
+124. En el símbolo de la batería, la línea mas corta , ¿qué terminal indica?
+a) Positivo.
+*b) Negativo.
+c) Neutro.
+d) Fase.
+> Por convención la línea mas larga indica el positivo y la corta el negativo.
+
+125. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω R3= 120 Ω y R4= 4700 Ω conectadas en paralelo a una fuente de alimentación de 12 Volts. ¿Qué corriente circulará por R2?
+*a) 1200 mA.
+b) 120 mA.
+c) 12 mA.
+d) 1,2 mA.
+> La corriente en cada resistencia depende exclusivamente del voltaje. Dado que son 12V, i=12V/10Ω=1,2A=1200mA
+
+126. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω, R3= 120 Ω y R4= 4700 Ω) conectadas en paralelo a una fuente de alimentación de 12 Volts. ¿Qué corriente circulará por R1 ?
+a) 10 mA
+*b) 240 mA
+c) 1000 mA
+d) 24 mA
+> La corriente en cada resistencia depende exclusivamente del voltaje. Dado que son 12V, i=12V/50Ω=0,24A=240mA
+
+127. ¿En qué posición un dipolo de 80 m, transmite mas intensamente hacia un lado?
+a) “V” invertida.
+*b) Inclinado.
+c) Horizontal
+d) Vertical.
+> Un dipolo puesto en forma vertical irradia omnidireccionalmente, en forma horizontal, en V o plegado bidireccionalmente, y la única forma en que se rompe esta simetría (logrando que irradie más hacia un lado) es cuando está puesto en diagonal.
+
+128. En un receptor, el amplificador de audio frecuencia:
+a) Amplifica la señal modulada para enviarla a la antena.
+b) Extrae el mensaje a partir de la señal demodulada.
+c) Modifica la amplitud o la frecuencia de la portadora pura, conforme a la señal del mensaje.
+*d) Amplifica la señal demodulada.
+> Es en definitiva el amplificador que controla el volumen del parlante.
+
+129. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω, R3= 120 Ω y R4= 4700 Ω conectadas en paralelo a una fuente de alimentación de 12 Volts. ¿Qué corriente circulará por R4?
+*a) 2,55 mA.
+b) 25,53 mA.
+c) 255,31mA.
+d) 2,55 A.
+> La corriente en cada resistencia depende exclusivamente del voltaje. Dado que son 12V, i=12V/4700Ω=0,00255A=2,55mA
+
+130. En un transceptor, por medio del comando RF GAIN:
+a) Se controla la ganancia de la sección de radio frecuencia del transmisor.
+*b) Se controla la ganancia de la sección de radio frecuencia del receptor.
+c) Se controla la ganancia de la sección de audio frecuencia del transmisor.
+d) Se controla la ganancia de la sección de audio frecuencia del receptor.
+> El RF GAIN es un potenciómetro que controla la ganancia en recepción (el primer bloque en un receptor luego de la antena es el amplificador de RF).
+
+131. Las líneas abiertas tienen:
+*a) Menor perdida que las líneas coaxiles.
+b) Igual perdida que las líneas coaxiles.
+c) Mayor pérdida que las líneas coaxiles.
+d) Tiene el doble de pérdida que las líneas coaxiles.
+> En la clase de líneas de transmisión vimos que las líneas abiertas tienen como gran ventaja la menor pérdida, pero la desventaja es la interferencia que pueden causar o recibir de otros cables cercanos.
+
+132. ¿Cuál es la constante práctica que se utiliza para el cálculo de antenas dipolos de 1/2 longitud de onda según la formula Longitud = K/f (MHz)?
+a) K=72
+b) K=132,5
+*c) K=142,5
+d) K=300
+> Surge de la fórmula del dipolo de media onda: 142,5/MHz. La constante 142,5 es la mitad de la velocidad de la luz, expresada en megas, menos el 5% del factor de acortamiento del dipolo.
+
+133. En un transceptor, por medio del comando AF GAIN:
+a) Se controla la ganancia de la sección de audio frecuencia del transmisor.
+*b) Se controla la ganancia de la sección de audio frecuencia del receptor.
+c) Se controla la ganancia de la sección de radio frecuencia del transmisor.
+d) Se controla la ganancia de la sección de radio frecuencia del receptor.
+> Es lo que llamamos habitualmente control de VOLUMEN.
+
+134. En un transceptor, por medio del comando SQUELCH:
+a) Se atenúa el ruido de las estaciones que llegan con señales débiles.
+b) Se atenúa el ruido de las estaciones que llegan con señales fuertes.
+*c) Se silencia el audio cuando a la entrada del receptor no se detecta señal en la frecuencia de trabajo.
+d) Aumenta la ganancia del receptor para estaciones débiles y la disminuye para estaciones fuertes.
+> El squelch es un potenciómetro que permite elegir el nivel de intensidad que tiene que tener una señal para abrir el parlante. Permite operar en modos de portadora contínua (como AM o FM), por eso lo dejamos abierto cuando operamos en banda lateral.
+
+135. En un transceptor, por medio del comando MODE:
+*a) Se selecciona los modo de operación AM, BLU (SSB), BLU (LSB), CW y FM.
+b) Se selecciona la frecuencia de operación de acuerdo a las memorias programadas.
+c) Se controla la amplitud de la portadora a transmitir en AM, BLU (SSB), BLU (LSB) y FM.
+d) Se selecciona la banda de operación.
+> Es la selección del modo de operación.
+
+136. ¿A qué se llama amplificador lineal?
+a) A la etapa que amplifica una fuente de alimentación.
+*b) A la etapa que amplifica la potencia de RF de un transmisor.
+c) A la etapa que opera únicamente con componentes lineales
+d) A la etapa que multiplica “n” veces la tensión domiciliaria.
+> También llamada PA (Power Amplifier), es la etapa que toma la señal modulada y la amplifica al nivel de potencia requerido. La linealidad es una característica deseable para reducir la distorsión armónica.
+
+137. ¿Qué simboliza la “flecha” en un transistor tipo PNP?
+a) La flecha es el colector y apunta hacia adentro del círculo.
+b) La flecha es la base y apunta hacia adentro del círculo.
+*c) La flecha es el emisor y apunta hacia adentro del círculo.
+d) La flecha es el colector y apunta hacia fuera del círculo.
+> Una regla mnemotécnica es Pincha, No Pincha. En los PNP la flecha "pincha" el transistor, en los NPN "no pincha" (apunta hacia afuera).
+
+138. ¿Cuál es la longitud de onda correspondiente a una frecuencia de 50,050 MHz?
+a) 6,85 m
+*b) 5,99 m
+c) 6,10 m
+d) 7,98 m
+> Surge de dividir 300 por la frecuencia expresada en MHz
+
+139. ¿Cuál es la longitud de onda correspondiente a una frecuencia de 430,130 MHz?
+a) 0,662 m
+b) 0,595 m
+*c) 0,697 m
+d) 0,98 m
+> Surge de dividir 300 por la frecuencia expresada en MHz
+
+140. ¿Cuál es el ángulo ideal entre las ramas de una antena dipolo horizontal de 1/2 longitud de onda para la banda de 80 metros?
+a) 45º
+b) 90º
+c) 135º
+*d) 180º
+> Un dipolo horizontal forma lo que comunmente llamamos un ángulo llano, o sea 180 grados.
+
+141. Si dos resistencias de igual valor están conectadas en paralelo. ¿Cuánto vale la resistencia total del circuito?
+a) La suma de las dos.
+*b) La mitad de una de ellas.
+c) Tres veces el valor de una de ellas.
+d) La cuarta parte del producto de las dos.
+> Cuando tengo N resistencias de igual valor en paralelo, la resistencia total es R/N.
+
+142. Si dos resistencias de igual valor están conectadas en serie. ¿Cuánto vale la resistencia total del circuito?
+*a) La suma de las dos.
+b) La mitad de una de ellas.
+c) Tres veces el valor de una de ellas.
+d) La cuarta parte del producto de las dos.
+> Es simplemente la fórmula de resistencias en serie. RT = R1 + R2
+
+143. Una señal de 725 hz., ¿a qué rango de frecuencia pertenece?
+a) Radio frecuencia.
+*b) Audio frecuencia.
+c) Alta frecuencia.
+d) VHF.
+> Se suele considerar a las frecuencias de hasta 20 kHz como "audio frecuencias". Por encima de los 20 kHz se consideran "radio frecuencia".
+
+144. Una antena dipolo plegado. ¿Qué impedancia presenta en su centro?
+a) 50 Ω
+b) 75 Ω
+c) 150 Ω
+*d) 300 Ω
+> Según se explicó en la clase de antenas, la impedancia aproximada del dipolo varía según la posición de sus brazos: V invertida: 52 ohms, horizontal: 75 ohms, plegado: 300 ohms.
+
+145. El dial de un receptor esta calibrado en kilohertz y muestra la frecuencia de 7125 kHz. ¿Qué frecuencia mostraría si estuviera calibrado en Megahertz?
+a) 71,25 MHz.
+*b) 7,125 MHz.
+c) .007125 MHz.
+d) 712,5 MHz.
+> Para pasar de kHz a MHz dividimos el valor por 1000.
+
+146. ¿Cuál es el período en que se producen los máximos ciclos solares?
+a) 2 años.
+*b) 11 años.
+c) 15 años.
+d) 5 años.
+> Esto se habló en la clase de propagación.
+
+147. Según el código de colores de resistencias, ¿cuál sería la combinación correcta para 290 Ω?
+a) Naranja, blanco, negro
+*b) Rojo, blanco, marrón
+c) Rojo, gris, marrón
+d) Rojo, gris, negro
+> Debemos tomar el código de colores para el número dos, el número 9, y el número 1 (ya que es la cantidad de ceros que se agregan).
+@ https://www.youtube.com/watch?v=l5yDpZpO9F4
+
+148. ¿Qué elemento de una válvula es el ánodo?
+a) Filamento.
+*b) Placa.
+c) Pantalla.
+d) Drenaje.
+> La placa o ánodo es lo que se conecta a un potencial positivo, y lo que se ve como la parte más exterior del conjunto al interior de la válvula.
+
+149. Se dispone de cuatro resistencias (R1= 50 Ω, R2= 10 Ω, R3= 120 Ω y R4= 4700 Ω) conectadas en paralelo a una fuente de alimentación de 12 Volts. ¿Cuál será la resistencia total (aproximada) del circuito?
+a) 7,77 KΩ
+b) 77,7 Ω
+*c) 7,77 Ω
+d) 777 Ω
+> Si estan en paralelo, sabemos de antemano que el resultado será menor que la menor de todas ellas (que es la de 10 ohms). Por lo tanto la única respuesta posible es 7,77 ohms.
+
+150. Según el código de colores para resistencias, ¿cuál sería la combinación correcta para 87 Ω?
+a) Gris, azul, negro
+b) Blanco, azul, negro
+c) Blanco, verde, marrón
+*d) Gris, violeta, negro
+> Corresponde a gris(8), violeta(7) y negro (ningún cero que se agrega al final).
+@ https://www.youtube.com/watch?v=l5yDpZpO9F4
