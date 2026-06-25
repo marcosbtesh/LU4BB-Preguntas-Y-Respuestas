@@ -9,13 +9,7 @@ Para cada archivo ``Bancos/**/*.txt`` produce un PDF en ``output/`` con:
   * Un desplegable (combo box) por pregunta para mostrar la explicación
     y el recurso asociado, oculto hasta que se despliega.
 
-Sintaxis de los .txt de entrada
--------------------------------
-  ``# ...``                 comentario / cabecera (``# Capítulo ...`` = sección)
-  ``I.1 ...`` / ``1. ...``  enunciado de pregunta (admite I.1, III. 3, PBG.1, 15.)
-  ``a) ...`` / ``*a) ...``  opción; el ``*`` marca la(s) respuesta(s) correcta(s)
-  ``> ...``                 explicación
-  ``@ http...``             recurso (enlace)
+El parser y el modelo de datos viven en ``bank.py``.
 
 Uso:
     python main.py                # procesa todo Bancos/ -> output/
@@ -25,10 +19,7 @@ from __future__ import annotations
 
 import glob
 import os
-import re
 import sys
-import unicodedata
-from dataclasses import dataclass, field
 
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import A4
@@ -37,10 +28,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-# --------------------------------------------------------------------------- #
-# Configuración
-# --------------------------------------------------------------------------- #
-BANCOS_DIR = "Bancos"
+from bank import BANCOS_DIR, Option, Question, parse_file, to_latin1
+
 OUTPUT_DIR = "output"
 
 PAGE_W, PAGE_H = A4
@@ -85,28 +74,22 @@ FONT_CANDIDATES = [
     "/Library/Fonts/Arial.ttf",
 ]
 
-FONT = "Body"  # nombre lógico; se sobrescribe si hay fallback a Helvetica
+FONT = "Body"
 FONT_IS_UNICODE = True
 
 
 def register_font() -> None:
-    """Registra la primera tipografía Unicode disponible.
-
-    Si no se encuentra ninguna, cae a Helvetica (sólo Latin-1) y activa la
-    transliteración del cuerpo del documento.
-    """
+    """Registra la primera tipografía Unicode disponible (o Helvetica)."""
     global FONT, FONT_IS_UNICODE
     for path in FONT_CANDIDATES:
         if path and os.path.isfile(path):
             try:
                 pdfmetrics.registerFont(TTFont("Body", path))
-                FONT = "Body"
-                FONT_IS_UNICODE = True
+                FONT, FONT_IS_UNICODE = "Body", True
                 return
             except Exception:  # noqa: BLE001 - probamos el siguiente candidato
                 continue
-    FONT = "Helvetica"
-    FONT_IS_UNICODE = False
+    FONT, FONT_IS_UNICODE = "Helvetica", False
     sys.stderr.write(
         "[aviso] No se encontró una tipografía Unicode; se usa Helvetica y se "
         "transliteran los símbolos especiales (Ω, π, √...).\n"
@@ -114,145 +97,22 @@ def register_font() -> None:
     )
 
 
-# --------------------------------------------------------------------------- #
-# Limpieza / transliteración de texto
-# --------------------------------------------------------------------------- #
-# U+F057 es un Ω corrupto (uso privado) en los originales -> lo restauramos.
-_FIX = {"": "Ω"}
-
-# Reemplazos para texto que va dentro de campos de formulario (sólo Latin-1).
-_TRANSLIT = {
-    "“": '"', "”": '"', "‘": "'", "’": "'",
-    "–": "-", "—": "-", "…": "...",
-    "Ω": " ohm", "π": "pi", "√": "raiz ", "≈": "~",
-    "→": "->", "≤": "<=", "≥": ">=", "×": "x",
-}
-
-
-def fix_body(text: str) -> str:
-    """Normaliza texto para el cuerpo del PDF (admite Unicode)."""
-    for bad, good in _FIX.items():
-        text = text.replace(bad, good)
-    # Elimina restos de la zona de uso privado que ninguna fuente representa.
-    text = "".join(ch for ch in text if not (0xE000 <= ord(ch) <= 0xF8FF))
-    if not FONT_IS_UNICODE:
-        text = to_latin1(text)
-    return text
-
-
-def to_latin1(text: str) -> str:
-    """Transliterа a Latin-1 para los campos de formulario (combo/casillas)."""
-    out = []
-    for ch in text:
-        if ord(ch) <= 0xFF:
-            out.append(ch)
-            continue
-        if ch in _TRANSLIT:
-            out.append(_TRANSLIT[ch])
-            continue
-        norm = unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode()
-        out.append(norm if norm else "?")
-    return "".join(out)
+def _for_body(q: Question) -> Question:
+    """Transliterа el texto a Latin-1 sólo si no hay tipografía Unicode."""
+    if FONT_IS_UNICODE:
+        return q
+    return Question(
+        label=to_latin1(q.label),
+        text=to_latin1(q.text),
+        chapter=to_latin1(q.chapter),
+        options=[Option(o.letter, to_latin1(o.text), o.correct) for o in q.options],
+        explanation=q.explanation,
+        url=q.url,
+    )
 
 
 # --------------------------------------------------------------------------- #
-# Modelo de datos
-# --------------------------------------------------------------------------- #
-@dataclass
-class Option:
-    letter: str
-    text: str
-    correct: bool
-
-
-@dataclass
-class Question:
-    label: str
-    text: str
-    chapter: str = ""
-    options: list[Option] = field(default_factory=list)
-    explanation: str = ""
-    url: str = ""
-
-
-# --------------------------------------------------------------------------- #
-# Parser
-# --------------------------------------------------------------------------- #
-RE_NUM = re.compile(r"^\s*((?:[A-Z]{1,5}\s*\.\s*\d+)|(?:\d+\s*\.))\s*(.*)$")
-RE_OPT = re.compile(r"^\s*(\*?)\s*([a-zA-Z])\)\s?(.*)$")
-RE_CHAPTER = re.compile(r"^#\s*(Cap[ií]tulo\b.*)$")
-
-
-def parse_file(path: str) -> list[Question]:
-    """Convierte un archivo de banco en una lista de preguntas."""
-    questions: list[Question] = []
-    chapter = ""
-    cur: Question | None = None
-    auto = 0  # numeración para preguntas sin etiqueta
-
-    with open(path, encoding="utf-8") as fh:
-        raw_lines = fh.read().splitlines()
-
-    for raw in raw_lines:
-        line = raw.rstrip()
-        if not line.strip():
-            continue
-
-        m_chap = RE_CHAPTER.match(line)
-        if m_chap:
-            chapter = m_chap.group(1).strip()
-            continue
-        if line.startswith("#"):
-            continue
-
-        if line.startswith(">"):
-            if cur is not None:
-                extra = line[1:].strip()
-                cur.explanation = (cur.explanation + " " + extra).strip()
-            continue
-        if line.startswith("@"):
-            if cur is not None:
-                cur.url = line[1:].strip()
-            continue
-
-        # Opción de la pregunta en curso.
-        m_opt = RE_OPT.match(line)
-        if m_opt and cur is not None:
-            star, letter, text = m_opt.groups()
-            cur.options.append(Option(letter.lower(), fix_body(text.strip()), bool(star)))
-            continue
-
-        # Nueva pregunta: etiqueta numérica/romana o un enunciado sin número
-        # (empieza con "¿" cuando ya cerramos la pregunta anterior).
-        m_num = RE_NUM.match(line)
-        starts_question = bool(m_num) or (
-            line.lstrip().startswith("¿") and cur is not None and bool(cur.options)
-        )
-        if starts_question:
-            cur = _new_question(m_num, line, chapter, auto)
-            auto += 1
-            questions.append(cur)
-            continue
-
-        # Continuación del enunciado (enunciado partido en varias líneas).
-        if cur is not None and not cur.options:
-            cur.text = (cur.text + " " + fix_body(line.strip())).strip()
-
-    return [q for q in questions if q.options]
-
-
-def _new_question(m_num, line: str, chapter: str, auto: int) -> Question:
-    if m_num:
-        label = re.sub(r"\s+", "", m_num.group(1))
-        text = m_num.group(2).strip()
-    else:
-        label = f"{auto + 1}."
-        text = line.strip()
-    return Question(label=label, text=fix_body(text), chapter=chapter)
-
-
-# --------------------------------------------------------------------------- #
-# Utilidades de dibujo
+# Dibujo
 # --------------------------------------------------------------------------- #
 def wrap(text: str, font: str, size: float, max_w: float) -> list[str]:
     """Ajuste de línea voraz por ancho real de glifos."""
@@ -267,7 +127,7 @@ def wrap(text: str, font: str, size: float, max_w: float) -> list[str]:
             cur = trial
         else:
             lines.append(cur)
-            cur = word  # palabra más ancha que la caja: se recortará
+            cur = word
     lines.append(cur)
     return lines
 
@@ -286,7 +146,6 @@ class PdfBuilder:
         self._field_id = 0
         self._start_page(first=True)
 
-    # -- paginación ------------------------------------------------------- #
     def _start_page(self, first: bool = False) -> None:
         if not first:
             self._footer()
@@ -336,7 +195,6 @@ class PdfBuilder:
         self._field_id += 1
         return self._field_id
 
-    # -- texto ------------------------------------------------------------ #
     def text_line(self, x: float, baseline: float, txt: str, size: float,
                   color=C_TEXT, bold: bool = False) -> None:
         c = self.c
@@ -346,7 +204,6 @@ class PdfBuilder:
         if bold:  # negrita simulada (una sola tipografía Unicode)
             c.drawString(x + 0.35, baseline, txt)
 
-    # -- bloques ---------------------------------------------------------- #
     def chapter_header(self, name: str) -> None:
         self.ensure(34)
         self.y -= 10
@@ -363,14 +220,12 @@ class PdfBuilder:
         height = self._measure(q)
         self.ensure(min(height, PAGE_H - 2 * MARGIN - 20))
 
-        # Enunciado
         head = f"{q.label}  {q.text}"
         for ln in wrap(head, FONT, SIZE_Q, CONTENT_W):
             self.y -= LEAD_Q
             self.text_line(MARGIN, self.y, ln, SIZE_Q, C_TEXT, bold=True)
         self.y -= 3
 
-        # Opciones
         text_x = OPT_LEFT + CB_SIZE + CB_GAP
         text_w = PAGE_W - MARGIN - text_x
         for opt in q.options:
@@ -380,11 +235,10 @@ class PdfBuilder:
             self.ensure(row_h)
             first_base = self.y - SIZE_OPT - 1
 
-            if opt.correct:  # banda de resaltado
+            if opt.correct:
                 band_bottom = first_base - (row_h - SIZE_OPT - 1) - 2
                 self.c.setFillColor(C_CORRECT_BG)
-                self.c.rect(MARGIN, band_bottom, CONTENT_W, row_h + 2,
-                            fill=1, stroke=0)
+                self.c.rect(MARGIN, band_bottom, CONTENT_W, row_h + 2, fill=1, stroke=0)
 
             self._checkbox(opt.correct, OPT_LEFT, first_base - 1)
 
@@ -395,14 +249,12 @@ class PdfBuilder:
                 base -= LEAD_OPT
             self.y -= row_h
 
-        # Desplegable de explicación
         if q.explanation or q.url:
             self.y -= 6
             self.ensure(COMBO_H + 4)
             self._explanation_combo(q)
             self.y -= COMBO_H
 
-        # Separador entre preguntas
         self.y -= 9
         self.c.setStrokeColor(C_RULE)
         self.c.setLineWidth(0.5)
@@ -410,7 +262,6 @@ class PdfBuilder:
         self.y -= 3
 
     def _measure(self, q: Question) -> float:
-        """Alto aproximado del bloque (para decidir el salto de página)."""
         h = 0.0
         head = f"{q.label}  {q.text}"
         h += len(wrap(head, FONT, SIZE_Q, CONTENT_W)) * LEAD_Q + 3
@@ -424,7 +275,6 @@ class PdfBuilder:
             h += COMBO_H + 6
         return h + 12
 
-    # -- widgets ---------------------------------------------------------- #
     def _checkbox(self, checked: bool, x: float, y: float) -> None:
         border = C_CORRECT if checked else C_COMBO_BORDER
         fill = C_CORRECT_BG if checked else white
@@ -468,10 +318,7 @@ class PdfBuilder:
 # Títulos a partir del nombre de archivo
 # --------------------------------------------------------------------------- #
 _CATEGORY = {"general": "General", "novicio": "Novicio", "superior": "Superior"}
-_KIND = {
-    "reglamento": "Reglamentación y Ética",
-    "tecnica": "Técnica y Electrónica",
-}
+_KIND = {"reglamento": "Reglamentación y Ética", "tecnica": "Técnica y Electrónica"}
 
 
 def titles_for(path: str) -> tuple[str, str]:
@@ -487,7 +334,7 @@ def titles_for(path: str) -> tuple[str, str]:
 # Generación
 # --------------------------------------------------------------------------- #
 def build_pdf(src: str, out_dir: str) -> tuple[str, int]:
-    questions = parse_file(src)
+    questions = [_for_body(q) for q in parse_file(src)]
     if not questions:
         raise ValueError(f"No se encontraron preguntas en {src}")
 
@@ -508,8 +355,7 @@ def build_pdf(src: str, out_dir: str) -> tuple[str, int]:
 def collect_sources(args: list[str]) -> list[str]:
     if args:
         return args
-    pattern = os.path.join(BANCOS_DIR, "**", "*.txt")
-    return sorted(glob.glob(pattern, recursive=True))
+    return sorted(glob.glob(os.path.join(BANCOS_DIR, "**", "*.txt"), recursive=True))
 
 
 def main(argv: list[str]) -> int:

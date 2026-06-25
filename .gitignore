@@ -1,6 +1,6 @@
 # Generated PDFs
-Output/
-output/
+#Output/
+#output/
 
 # Python
 .venv/
